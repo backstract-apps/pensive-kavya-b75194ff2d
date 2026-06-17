@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: pensive-kavya-b75194ff2d-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-e584c2-coll-caa7de985d5047c0936d028cf4e0f9c7/ # e.g. /infallible-naveen-... pensive-kavya-b75194ff2d/
+  scaleTargetRef:
+    name: pensive-kavya-b75194ff2d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: pensive-kavya-b75194ff2d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
